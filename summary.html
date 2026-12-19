@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Summary</title>
+    <link rel="icon" href="./logo.webp.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="brand">
+        <img src="./logo.webp.png" alt="Graphic Era Logo" class="logo">
+        <h2>Graphic Era University</h2>
+    </div>
+    <nav class="navbar">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="register.html" class="nav-btn">Registration</a>
+        <a href="summary.html" class="nav-btn active">Student Summary</a>
+    </nav>
+</header>
+
+<main class="summary-box">
+    <h1 class="page-heading">Student Registration Summary</h1>
+    <h2>Submitted Student Information</h2>
+    <p class="intro">Please review your details. Edit them if needed, or confirm.</p>
+
+    <div id="summary"></div>
+
+    <a href="register.html" class="edit-btn">Edit Registration</a>
+    <button type="button" id="confirmBtn">Confirm Registration</button>
+    <p id="confirmMsg" class="success"></p>
+</main>
+
+<footer>
+    <p><strong>Graphic Era (Deemed to be University), Dehradun</strong></p>
+    <p>Registration Help: <a href="mailto:admissions@geu.ac.in">admissions@geu.ac.in</a> | Phone: +91 135 XXXXXXX</p>
+    <p>Help Desk Timings: Mon - Sat, 9:00 AM - 5:00 PM</p>
+    <p>Email: <a href="mailto:enquiry@geu.ac.in">enquiry@geu.ac.in</a></p>
+    <p>&copy; 2026 Graphic Era University. All rights reserved.</p>
+</footer>
+
+<script>
+const student = JSON.parse(localStorage.getItem("studentData") || "{}");
+const summary = document.getElementById("summary");
+
+// Field name : text to show on the page
+const labels = {
+    name: "Full Name", dob: "Date of Birth", gender: "Gender", contact: "Contact Number",
+    email: "Email Address", street: "Street Address", city: "City", state: "State",
+    pin: "PIN Code", programme: "Programme", year: "Year of Study",
+    branch: "Branch / Specialisation", board10: "Class 10 Board", marks10: "Class 10 Percentage",
+    board12: "Class 12 Board", marks12: "Class 12 Percentage", guardian: "Parent / Guardian",
+    relation: "Relationship", guardianContact: "Guardian Contact"
+};
+
+// Show every saved answer
+for (const key in labels) {
+    if (student[key]) {
+        const p = document.createElement("p");
+        p.textContent = labels[key] + ": " + student[key];
+        summary.appendChild(p);
+    }
+}
+
+// Nothing saved yet
+if (summary.children.length === 0) {
+    summary.innerHTML = '<p class="error">No details found. Please fill in the registration form first.</p>';
+    document.getElementById("confirmBtn").style.display = "none";
+}
+
+// Confirm button
+document.getElementById("confirmBtn").addEventListener("click", function () {
+    document.getElementById("confirmMsg").textContent = "Thank you! Your registration has been confirmed.";
+    this.style.display = "none";
+});
+</script>
+
+</body>
+</html>
